@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------
+# Relova — aturan server Apache (BRD 10.1).
+#
+# 1. Folder kode dan data privat tidak bisa dibuka lewat browser.
+# 2. File yang benar-benar ada di assets/ dan uploads/ dikirim langsung.
+# 3. Semua permintaan lain diteruskan ke index.php.
+# ---------------------------------------------------------------
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
+
+# File tersembunyi (.htaccess, .gitkeep, dll.) tidak boleh dibuka.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Tolak akses langsung ke folder privat.
+    RewriteRule ^(app|views|storage|database|tools)(/|$) - [F,L]
+
+    # File yang ada di assets/ atau uploads/ dikirim apa adanya.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^(assets|uploads)/ - [L]
+
+    # Selain itu, semua ke pintu masuk tunggal.
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>

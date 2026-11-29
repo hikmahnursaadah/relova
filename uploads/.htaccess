@@ -1,0 +1,19 @@
+# ---------------------------------------------------------------
+# Folder unggahan: hanya untuk gambar.
+# Skrip apa pun di sini tidak dijalankan, walaupun ada yang
+# berhasil mengunggah file berakhiran .php.
+# ---------------------------------------------------------------
+
+Options -Indexes
+
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Latar halaman Masuk/Daftar: langit senja dan bukit berlapis dengan palet Relova. Digambar sendiri, tanpa foto. -->
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E8FA3"/>
+      <stop offset=".38" stop-color="#C9CFCF"/>
+      <stop offset=".62" stop-color="#F2DCC2"/>
+      <stop offset="1" stop-color="#F6E9DA"/>
+    </linearGradient>
+    <radialGradient id="matahari" cx=".66" cy=".5" r=".32">
+      <stop offset="0" stop-color="#FFF4E2" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#FBE2C0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FBE2C0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bukit1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9BCC6"/><stop offset="1" stop-color="#8FA8B6"/></linearGradient>
+    <linearGradient id="bukit2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C9CAF"/><stop offset="1" stop-color="#5E8299"/></linearGradient>
+    <linearGradient id="bukit3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F7891"/><stop offset="1" stop-color="#36627D"/></linearGradient>
+    <linearGradient id="bukit4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5A74"/><stop offset="1" stop-color="#1F445C"/></linearGradient>
+    <linearGradient id="bukit5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22405A"/><stop offset="1" stop-color="#15293B"/></linearGradient>
+    <filter id="lembut" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#langit)"/>
+  <rect width="1600" height="1000" fill="url(#matahari)"/>
+  <g fill="#FFFFFF" opacity=".4" filter="url(#lembut)">
+    <ellipse cx="300" cy="230" rx="170" ry="16"/><ellipse cx="420" cy="252" rx="120" ry="10"/>
+    <ellipse cx="1240" cy="190" rx="200" ry="14"/><ellipse cx="1120" cy="212" rx="110" ry="9"/>
+  </g>
+  <path fill="url(#bukit1)" d="M0 560 C180 500 320 520 470 548 C640 580 760 510 930 500 C1110 490 1260 548 1400 530 C1490 518 1550 500 1600 494 V1000 H0 Z"/>
+  <path fill="url(#bukit2)" d="M0 620 C150 584 300 600 430 640 C580 686 720 610 880 600 C1050 590 1180 660 1340 650 C1450 642 1540 616 1600 604 V1000 H0 Z"/>
+  <path fill="url(#bukit3)" d="M0 720 C130 680 260 668 400 700 C560 738 640 812 820 790 C980 770 1060 700 1220 700 C1380 700 1480 748 1600 740 V1000 H0 Z"/>
+  <path fill="#FFFFFF" opacity=".08" d="M400 700 C560 738 640 812 820 790 C700 800 600 770 470 730 Z"/>
+  <path fill="url(#bukit4)" d="M0 820 C180 780 330 800 480 840 C650 884 800 850 960 830 C1140 808 1300 860 1450 850 C1520 846 1570 836 1600 830 V1000 H0 Z"/>
+  <path fill="url(#bukit5)" d="M0 920 C220 880 420 900 640 930 C860 960 1060 900 1260 905 C1420 910 1520 930 1600 924 V1000 H0 Z"/>
+  <g fill="#15293B">
+    <path d="M120 870 l14 -46 14 46z"/><path d="M146 876 l11 -36 11 36z"/><path d="M1380 858 l15 -50 15 50z"/><path d="M1410 864 l11 -36 11 36z"/><path d="M1440 868 l9 -28 9 28z"/>
+  </g>
+</svg>

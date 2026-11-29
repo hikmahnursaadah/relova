@@ -1,0 +1,77 @@
+[29-Nov-2026 18:45:25 Asia/Jakarta] PDOException: SQLSTATE[HY000] [1049] Unknown database 'relova' in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(95): Database::jalankan('SELECT COUNT(*)...', Array)
+#3 C:\laragon\www\relova\app\models\ProdukModel.php(25): Database::nilai('SELECT COUNT(*)...', Array)
+#4 C:\laragon\www\relova\app\models\ProdukModel.php(212): ProdukModel::katalog(Array, 1, 12)
+#5 C:\laragon\www\relova\app\controllers\ProdukController.php(23): ProdukModel::terbaru(12)
+#6 C:\laragon\www\relova\app\core\Router.php(64): ProdukController->beranda()
+#7 C:\laragon\www\relova\index.php(21): Router->jalankan('GET', '/')
+#8 {main}
+[29-Nov-2026 18:45:27 Asia/Jakarta] PDOException: SQLSTATE[HY000] [1049] Unknown database 'relova' in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(95): Database::jalankan('SELECT COUNT(*)...', Array)
+#3 C:\laragon\www\relova\app\models\ProdukModel.php(25): Database::nilai('SELECT COUNT(*)...', Array)
+#4 C:\laragon\www\relova\app\models\ProdukModel.php(212): ProdukModel::katalog(Array, 1, 12)
+#5 C:\laragon\www\relova\app\controllers\ProdukController.php(23): ProdukModel::terbaru(12)
+#6 C:\laragon\www\relova\app\core\Router.php(64): ProdukController->beranda()
+#7 C:\laragon\www\relova\index.php(21): Router->jalankan('GET', '/')
+#8 {main}
+[29-Nov-2026 18:46:04 Asia/Jakarta] PDOException: SQLSTATE[HY000] [1049] Unknown database 'relova' in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(95): Database::jalankan('SELECT COUNT(*)...', Array)
+#3 C:\laragon\www\relova\app\models\ProdukModel.php(25): Database::nilai('SELECT COUNT(*)...', Array)
+#4 C:\laragon\www\relova\app\models\ProdukModel.php(212): ProdukModel::katalog(Array, 1, 12)
+#5 C:\laragon\www\relova\app\controllers\ProdukController.php(23): ProdukModel::terbaru(12)
+#6 C:\laragon\www\relova\app\core\Router.php(64): ProdukController->beranda()
+#7 C:\laragon\www\relova\index.php(21): Router->jalankan('GET', '/')
+#8 {main}
+[29-Nov-2026 18:46:41 Asia/Jakarta] PDOException: SQLSTATE[HY000] [1049] Unknown database 'relova' in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(82): Database::jalankan('SELECT * FROM a...', Array)
+#3 C:\laragon\www\relova\app\models\AkunModel.php(12): Database::satu('SELECT * FROM a...', Array)
+#4 C:\laragon\www\relova\app\controllers\AkunController.php(80): AkunModel::cariEmail('hikamh@gmail.oc...')
+#5 C:\laragon\www\relova\app\core\Router.php(64): AkunController->apiMasuk()
+#6 C:\laragon\www\relova\index.php(21): Router->jalankan('POST', '/api/akun/masuk')
+#7 {main}
+[29-Nov-2026 18:46:43 Asia/Jakarta] PDOException: SQLSTATE[HY000] [1049] Unknown database 'relova' in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(82): Database::jalankan('SELECT * FROM a...', Array)
+#3 C:\laragon\www\relova\app\models\AkunModel.php(12): Database::satu('SELECT * FROM a...', Array)
+#4 C:\laragon\www\relova\app\controllers\AkunController.php(80): AkunModel::cariEmail('hikamh@gmail.oc...')
+#5 C:\laragon\www\relova\app\core\Router.php(64): AkunController->apiMasuk()
+#6 C:\laragon\www\relova\index.php(21): Router->jalankan('POST', '/api/akun/masuk')
+#7 {main}
+[29-Nov-2026 18:47:12 Asia/Jakarta] PDOException: SQLSTATE[HY000] [1049] Unknown database 'relova' in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(95): Database::jalankan('SELECT COUNT(*)...', Array)
+#3 C:\laragon\www\relova\app\models\AkunModel.php(22): Database::nilai('SELECT COUNT(*)...', Array)
+#4 C:\laragon\www\relova\app\controllers\AkunController.php(58): AkunModel::emailTerpakai('hikmahnur1789@g...')
+#5 C:\laragon\www\relova\app\core\Router.php(64): AkunController->apiDaftar()
+#6 C:\laragon\www\relova\index.php(21): Router->jalankan('POST', '/api/akun/dafta...')
+#7 {main}
+[29-Nov-2026 18:49:38 Asia/Jakarta] PDOException: could not find driver in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(95): Database::jalankan('SELECT COUNT(*)...', Array)
+#3 C:\laragon\www\relova\tools\isi-contoh.php(26): Database::nilai('SELECT COUNT(*)...')
+#4 {main}
+[29-Nov-2026 18:53:00 Asia/Jakarta] PDOException: SQLSTATE[HY000] [1049] Unknown database 'relova' in C:\laragon\www\relova\app\core\Database.php:28
+Stack trace:
+#0 C:\laragon\www\relova\app\core\Database.php(28): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 C:\laragon\www\relova\app\core\Database.php(74): Database::pdo()
+#2 C:\laragon\www\relova\app\core\Database.php(95): Database::jalankan('SELECT COUNT(*)...', Array)
+#3 C:\laragon\www\relova\tools\isi-contoh.php(26): Database::nilai('SELECT COUNT(*)...')
+#4 {main}

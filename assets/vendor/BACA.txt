@@ -1,0 +1,2 @@
+Taruh gsap.min.js, ScrollTrigger.min.js, dan lenis.min.js di sini agar animasi tetap jalan tanpa internet.
+Jika folder ini kosong, file diambil dari CDN (lihat app/config/config.php, 'pustaka_gerak').
