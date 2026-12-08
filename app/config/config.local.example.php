@@ -10,13 +10,14 @@
 return [
     // Alamat situs tanpa garis miring di akhir.
     // Laragon membuat alamat ini otomatis dari nama folder proyek.
-    'base_url' => 'http://relova.test',
+    'base_url' => 'http://localhost/relova',
 
     // true  = tampilkan detail kesalahan (untuk pengembangan).
     // false = sembunyikan detail kesalahan (untuk penilaian/presentasi).
     'debug' => true,
 
-    // Bawaan MySQL di Laragon: pengguna "root" tanpa password.
+    // Sesuaikan dengan host, port, user, dan password MySQL lokal Anda.
+    // Password kosong hanya benar jika MySQL memang dikonfigurasi tanpa password.
     'db' => [
         'host'     => '127.0.0.1',
         'port'     => 3306,

@@ -25,11 +25,18 @@ Pengguna yang menyalakan "kurangi animasi" di sistem operasinya tidak diberi ani
 
 ## 2. Instalasi di Laragon
 
-1. **Salin folder proyek** ke `C:\laragon\www\relova`. Nama folder menentukan alamat: Laragon otomatis membuat `http://relova.test`.
-2. **Jalankan Laragon** → tekan **Start All**. Jika alamat `relova.test` belum aktif, klik kanan Laragon → **Apache** → **Reload**.
-3. **Buat database.** Buka `http://localhost/phpmyadmin` → tab **Import** → pilih `database/schema.sql` → **Import**. Database `relova` beserta tabel, trigger, dan data kategori terbentuk.
-4. **Buat file konfigurasi.** Salin `app/config/config.local.example.php` menjadi `app/config/config.local.php`. Isi bawaannya sudah cocok dengan Laragon (user `root` tanpa password). Untuk presentasi, ubah `'debug' => true` menjadi `false`.
-5. **Atur php.ini** agar 30 foto × 2 MB bisa dikirim sekaligus. Klik kanan Laragon → **PHP** → **php.ini**, ubah baris ini, simpan, lalu **Reload** Apache:
+1. **Clone/salin folder proyek** ke `C:\laragon\www\relova`.
+2. **Jalankan Laragon** → tekan **Start All** dan pastikan Apache serta MySQL berjalan.
+3. **Buat konfigurasi lokal.** Salin `app/config/config.local.example.php` menjadi `app/config/config.local.php`. File lokal ini tidak dilacak Git agar kredensial tiap komputer tidak ikut terunggah. Sesuaikan `base_url` dengan alamat yang dipakai (`http://localhost/relova` untuk URL di bawah), lalu sesuaikan `host`, `port`, `nama`, `user`, dan `password` dengan pengaturan MySQL lokal. Jangan menganggap password `root` selalu kosong. Untuk presentasi, ubah `'debug' => true` menjadi `false`.
+4. **Buat database dan tabel.** Buka `http://localhost/phpmyadmin` dan masuk menggunakan akun MySQL yang memiliki izin membuat database. Pilih tab **Import**, pilih `database/schema.sql`, lalu **Import**. File tersebut membuat database `relova`, 22 tabel, trigger, dan data referensi. Impor untuk instalasi baru atau database kosong; file ini tidak menghapus database, tetapi tabel dibuat tanpa `IF NOT EXISTS`, jadi jangan impor ulang ke database yang sudah berisi tabel tanpa meninjau/menyimpan cadangan terlebih dahulu.
+5. **Uji koneksi dan tabel** dari Terminal Laragon setelah konfigurasi dan impor:
+
+   ```bash
+   php -r "require 'app/core/bootstrap.php'; Database::pdo(); Database::nilai('SELECT COUNT(*) FROM akun'); echo 'Koneksi dan tabel akun siap.' . PHP_EOL;"
+   ```
+
+   Jika gagal, pesan autentikasi `1045` berarti user/password atau hak akses MySQL tidak cocok; `1049` berarti database belum ada; `1146` berarti tabel yang dirujuk belum ada. Periksa kredensial secara lokal di `app/config/config.local.php` dan pastikan skema sudah diimpor. Jangan menaruh password di log atau mengirimkannya.
+6. **Atur php.ini** agar 30 foto × 2 MB bisa dikirim sekaligus. Klik kanan Laragon → **PHP** → **php.ini**, ubah baris ini, simpan, lalu **Reload** Apache:
 
    ```ini
    upload_max_filesize = 2M
@@ -38,8 +45,8 @@ Pengguna yang menyalakan "kurangi animasi" di sistem operasinya tidak diberi ani
    ```
 
    `max_file_uploads` sengaja lebih dari 30: kalau sama dengan 30, PHP diam-diam membuang foto ke-31 sehingga aplikasi tidak bisa menolaknya dengan pesan yang jelas.
-6. **Font** Lexend (judul) dan Nunito Sans (teks) dimuat otomatis dari Google Fonts saat ada internet. Tanpa internet, tampilan memakai font cadangan sistem (Segoe UI).
-7. **Isi data contoh** (untuk mencoba). Klik **Terminal** di Laragon, lalu:
+7. **Font** Lexend (judul) dan Nunito Sans (teks) dimuat otomatis dari Google Fonts saat ada internet. Tanpa internet, tampilan memakai font cadangan sistem (Segoe UI).
+8. **Isi data contoh** (untuk mencoba). Klik **Terminal** di Laragon, lalu:
 
    ```bash
    cd C:\laragon\www\relova
@@ -56,7 +63,7 @@ Pengguna yang menyalakan "kurangi animasi" di sistem operasinya tidak diberi ani
    | `admin@relova.test` | Admin |
 
    Foto produk contoh bertanda "FOTO CONTOH". Pesanan dan laporan dibuat sendiri lewat aplikasi mengikuti `docs/UAT.md`.
-8. Buka `http://relova.test`.
+9. Buka `http://localhost/relova/`. Jika memakai virtual host Laragon `http://relova.test`, sesuaikan juga `base_url` di konfigurasi lokal.
 
 ### Terminal: "could not find driver"
 
