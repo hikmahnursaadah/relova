@@ -68,6 +68,18 @@ function url(string $path = '/'): string
 }
 
 /**
+ * URL aset dengan penanda versi dari waktu ubah berkas. Dipakai untuk CSS/JS
+ * agar browser tidak terus memakai berkas lama yang tersimpan di cache.
+ */
+function aset(string $path): string
+{
+    $berkas = dirname(__DIR__, 2) . '/' . ltrim($path, '/');
+    $versi  = is_file($berkas) ? filemtime($berkas) : false;
+
+    return url($path) . ($versi !== false ? '?v=' . $versi : '');
+}
+
+/**
  * Format Rupiah tanpa desimal, misalnya rupiah(150000) → "Rp150.000".
  */
 function rupiah(int $angka): string

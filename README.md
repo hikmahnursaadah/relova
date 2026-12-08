@@ -38,7 +38,7 @@ Pengguna yang menyalakan "kurangi animasi" di sistem operasinya tidak diberi ani
    ```
 
    `max_file_uploads` sengaja lebih dari 30: kalau sama dengan 30, PHP diam-diam membuang foto ke-31 sehingga aplikasi tidak bisa menolaknya dengan pesan yang jelas.
-6. **Font** Poppins (judul) dan Nunito (teks) dimuat otomatis dari Google Fonts saat ada internet. Tanpa internet, tampilan memakai font cadangan sistem (Segoe UI).
+6. **Font** Lexend (judul) dan Nunito Sans (teks) dimuat otomatis dari Google Fonts saat ada internet. Tanpa internet, tampilan memakai font cadangan sistem (Segoe UI).
 7. **Isi data contoh** (untuk mencoba). Klik **Terminal** di Laragon, lalu:
 
    ```bash

@@ -13,6 +13,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="<?= e(config('font_url')) ?>">
-  <link rel="stylesheet" href="<?= e(url('/assets/css/relova.css')) ?>">
-  <?php foreach (($gaya ?? []) as $berkasGaya): /* CSS tambahan khusus halaman, mis. priloved */ ?><link rel="stylesheet" href="<?= e(url('/assets/css/' . $berkasGaya . '.css')) ?>"><?php endforeach; ?>
+  <link rel="stylesheet" href="<?= e(aset('/assets/css/relova.css')) ?>">
+  <?php foreach (($gaya ?? []) as $berkasGaya): /* CSS tambahan khusus halaman, mis. priloved */ ?><link rel="stylesheet" href="<?= e(aset('/assets/css/' . $berkasGaya . '.css')) ?>"><?php endforeach; ?>
 </head>

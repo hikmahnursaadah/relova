@@ -22,10 +22,10 @@ $pakaiGerak ??= false;
 <script src="<?= e(is_file(dirname(__DIR__, 2) . '/assets/vendor/' . $file) ? url('/assets/vendor/' . $file) : $cdn) ?>" defer></script>
 <?php endforeach; ?>
 <?php endif; ?>
-<script src="<?= e(url('/assets/js/app.js')) ?>" defer></script>
+<script src="<?= e(aset('/assets/js/app.js')) ?>" defer></script>
 <?php foreach ($skrip as $namaSkrip): ?>
-<script src="<?= e(url('/assets/js/' . $namaSkrip . '.js')) ?>" defer></script>
+<script src="<?= e(aset('/assets/js/' . $namaSkrip . '.js')) ?>" defer></script>
 <?php endforeach; ?>
 <?php if ($pakaiGerak): ?>
-<script src="<?= e(url('/assets/js/gerak.js')) ?>" defer></script>
+<script src="<?= e(aset('/assets/js/gerak.js')) ?>" defer></script>
 <?php endif; ?>

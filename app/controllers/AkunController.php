@@ -27,7 +27,11 @@ final class AkunController
         if (Auth::akun() !== null) {
             alihkan('/');
         }
-        View::tampil('akun/daftar', ['judul' => 'Daftar', 'kelasBody' => 'halaman-auth']);
+        View::tampil('akun/daftar', [
+            'judul'     => 'Daftar',
+            'kelasBody' => 'halaman-auth pl-auth',
+            'gaya'      => ['priloved'],
+        ]);
     }
 
     public function profil(): void

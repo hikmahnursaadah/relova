@@ -1,7 +1,8 @@
 /* =====================================================================
-   Gaya "priloved" (hijau sage) — dimuat hanya di halaman Checkout dan Masuk
-   lewat 'gaya' => ['priloved'] di controller. Tidak mengubah gaya global:
-   semua aturan dibatasi .pl-checkout atau body.pl-auth.
+   Gaya "priloved" — dimuat di halaman Checkout, Masuk, dan Daftar lewat
+   'gaya' => ['priloved'] di controller. Checkout memakai hijau sage;
+   Masuk/Daftar memakai palet situs (krem, pasir, navy). Aturan dibatasi
+   .pl-checkout atau body.pl-auth agar tidak mengubah gaya global.
    ===================================================================== */
 .pl-checkout, body.pl-auth {
   --pl-latar: #F7F4EF;
@@ -157,9 +158,20 @@
   .pl-bar-bawah .pl-tombol { min-height: 48px; padding: 0 var(--j4); font-size: var(--teks-sm); }
 }
 
-/* =================== MASUK (satu warna: hijau sage) =================== */
-/* Menimpa tampilan kaca biru hanya bila <body> punya kelas pl-auth. */
+/* =================== MASUK & DAFTAR (palet situs: krem, pasir, navy) =================== */
+/* Menimpa tampilan kaca biru hanya bila <body> punya kelas pl-auth.
+   Warna mengikuti palet: #FAF7F6 latar, #E3DED7 pasir, #CBCAC7 batu, #333333 teks, #285570 aksen. */
 body.pl-auth {
+  --pl-latar: #FAF7F6;
+  --pl-hijau: #285570;
+  --pl-hijau-tua: #1D4259;
+  --pl-hijau-muda: #E3DED7;
+  --pl-teks: #333333;
+  --pl-redup: #66645F;
+  --pl-garis: #CBCAC7;
+  --pl-kartu: #FFFFFF;
+  --pl-galat: #A1281A;
+  --pl-galat-muda: #FDE0DA;
   background: var(--pl-latar);
   background-image:
     radial-gradient(30rem 24rem at 0% 10%, var(--pl-hijau-muda), transparent 70%),
@@ -181,15 +193,15 @@ body.pl-auth .auth__sambut h2 { color: var(--pl-teks); }
 body.pl-auth .auth__teks { color: var(--pl-redup); }
 body.pl-auth .auth__poin { color: var(--pl-teks); }
 body.pl-auth .auth__poin span { background: #FFF; border-color: var(--pl-garis); color: var(--pl-hijau); }
-body.pl-auth .auth__hias { color: rgb(79 111 90 / .1); }
+body.pl-auth .auth__hias { color: rgb(40 85 112 / .1); }
 body.pl-auth .kartu-kaca h1 { color: var(--pl-hijau); text-shadow: none; }
 body.pl-auth .kartu-kaca__sub { color: var(--pl-redup); text-shadow: none; }
 body.pl-auth .isian-kaca input {
   background: var(--pl-latar); color: var(--pl-teks); border: 1.5px solid var(--pl-garis); border-radius: 14px; box-shadow: none;
 }
-body.pl-auth .isian-kaca input::placeholder { color: #8E978F; }
+body.pl-auth .isian-kaca input::placeholder { color: #75726C; }
 body.pl-auth .isian-kaca input:hover { background: #FFF; }
-body.pl-auth .isian-kaca input:focus-visible { outline: none; background: #FFF; border-color: var(--pl-hijau); box-shadow: 0 0 0 4px rgb(79 111 90 / .18); }
+body.pl-auth .isian-kaca input:focus-visible { outline: none; background: #FFF; border-color: var(--pl-hijau); box-shadow: 0 0 0 4px rgb(40 85 112 / .18); }
 body.pl-auth .isian-kaca input:-webkit-autofill { -webkit-text-fill-color: var(--pl-teks); box-shadow: inset 0 0 0 40px #FFF; }
 body.pl-auth .isian-kaca > .ikon, body.pl-auth .isian-kaca__lihat { color: var(--pl-redup); }
 body.pl-auth .isian-kaca__lihat:hover { background: var(--pl-hijau-muda); color: var(--pl-hijau); }
@@ -199,9 +211,9 @@ body.pl-auth .form-kaca [aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 
 body.pl-auth .form-kaca .galat-kolom { padding: 0; background: none; color: var(--pl-galat); font-weight: 700; }
 body.pl-auth .form-kaca .bantuan { color: var(--pl-redup); }
 body.pl-auth .tombol-kaca {
-  background: var(--pl-hijau); color: #FFF; border-radius: 999px; box-shadow: 0 10px 22px rgb(79 111 90 / .28); filter: none;
+  background: var(--pl-hijau); color: #FFF; border-radius: 999px; box-shadow: 0 10px 22px rgb(40 85 112 / .28); filter: none;
 }
-body.pl-auth .tombol-kaca:hover { background: var(--pl-hijau-tua); filter: none; box-shadow: 0 14px 26px rgb(79 111 90 / .32); }
+body.pl-auth .tombol-kaca:hover { background: var(--pl-hijau-tua); filter: none; box-shadow: 0 14px 26px rgb(40 85 112 / .32); }
 body.pl-auth .tombol-kaca:focus-visible { outline: 3px solid var(--pl-hijau); outline-offset: 3px; }
 /* Keadaan memuat: app.js mengunci tombol dan memberi aria-busy="true" saat mengirim. */
 body.pl-auth .tombol-kaca[aria-busy="true"] { cursor: progress; opacity: .85; }

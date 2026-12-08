@@ -104,8 +104,8 @@ return [
     // Pustaka animasi untuk halaman Pengguna (atas permintaan pemilik proyek, mengubah NFR-08).
     // Jika file ada di assets/vendor, file lokal yang dipakai (berguna saat tanpa internet);
     // jika tidak, diambil dari CDN. Jika keduanya gagal, halaman tetap berfungsi tanpa animasi.
-    // Font judul (Poppins) dan teks (Nunito). Tanpa internet, font cadangan sistem dipakai.
-    'font_url' => 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap',
+    // Font judul (Lexend) dan teks (Nunito Sans). Tanpa internet, font cadangan sistem dipakai.
+    'font_url' => 'https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap',
 
     'pustaka_gerak' => [
         'gsap.min.js'          => 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js',

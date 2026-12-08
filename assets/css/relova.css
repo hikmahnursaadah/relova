@@ -5,7 +5,7 @@
    Gerak masuk dan hover diatur assets/js/gerak.js (GSAP + ScrollTrigger + Lenis).
    ===================================================================== */
 
-/* ---------- Font: Poppins (judul) + Nunito (teks) ----------
+/* ---------- Font: Lexend (judul) + Nunito Sans (teks) ----------
    Dimuat dari Google Fonts di views/layout/kepala_view.php; tanpa internet, font cadangan sistem dipakai. */
 
 /* ---------- Token ---------- */
@@ -36,8 +36,8 @@
   --netral-teks:    #4B4A46;  --netral-latar:    #ECEAE6;
 
   /* Tipografi */
-  --font-judul: "Poppins", "Segoe UI", "Helvetica Neue", sans-serif;
-  --font-teks:  "Nunito", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-judul: "Lexend", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-teks:  "Nunito Sans", "Segoe UI", "Helvetica Neue", sans-serif;
   --teks-xs:  0.8125rem;
   --teks-sm:  0.9375rem;
   --teks-md:  1.0625rem;
