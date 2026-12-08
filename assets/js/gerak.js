@@ -91,7 +91,21 @@
 
   masukBertahap('.katalog > .produk', { opacity: 0, y: 56, scale: 0.94, rotate: -1.5 }, 0.09);
   masukBertahap('.bantuan__baris', { opacity: 0, y: 34, scale: 0.98 }, 0.08);
+  masukBertahap('.aturan__bagian', { opacity: 0, y: 30, scale: 0.99 }, 0.1);
   masukBertahap('.panel, .baris-item, .kosong, .angka-kotak, .prosa > :not(h1):not(h2)', { opacity: 0, y: 28 }, 0.06);
+
+  document.querySelectorAll('.aturan__bagian').forEach((bagian) => {
+    const butir = bagian.querySelectorAll('.aturan__daftar li');
+    if (!butir.length) return;
+    gsap.from(butir, {
+      opacity: 0,
+      y: 12,
+      duration: 0.5,
+      ease: 'power2.out',
+      stagger: 0.06,
+      scrollTrigger: { trigger: bagian, start: 'top 86%', once: true },
+    });
+  });
 
   /* ---------- Hero Beranda ---------- */
   const hero = document.querySelector('.hero');
@@ -156,6 +170,21 @@
           duration: 0.4, ease: 'power3.out', overwrite: true,
         });
         if (nomor) gsap.to(nomor, { scale: 1, duration: 0.4, ease: 'power3.out', overwrite: true });
+      });
+    });
+
+    document.querySelectorAll('.aturan__bagian').forEach((bagian) => {
+      bagian.addEventListener('pointerenter', () => {
+        gsap.to(bagian, {
+          y: -4, boxShadow: '0 14px 30px rgba(51, 51, 51, 0.08)',
+          duration: 0.35, ease: 'power2.out', overwrite: true,
+        });
+      });
+      bagian.addEventListener('pointerleave', () => {
+        gsap.to(bagian, {
+          y: 0, boxShadow: '0 0 0 rgba(51, 51, 51, 0)',
+          duration: 0.4, ease: 'power3.out', overwrite: true,
+        });
       });
     });
   }

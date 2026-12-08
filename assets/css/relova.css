@@ -539,6 +539,29 @@ body.konfirmasi-terbuka { overflow: hidden; }
 .bantuan__baris > p { grid-column: 2; grid-row: 1; align-self: center; max-width: 66ch; margin: 0; color: var(--redup); font-size: var(--teks-md); }
 .bantuan__baris:hover .bantuan__nomor, .bantuan__baris:focus-within .bantuan__nomor { border-color: var(--aksen); color: var(--aksen); }
 
+/* Aturan platform: tata letak editorial tanpa kartu dekoratif. */
+.aturan-platform { max-width: 1080px; margin: 0 auto; }
+.aturan__hero { padding-bottom: var(--j5); border-bottom: 1px solid var(--garis-tegas); }
+.aturan__hero h1 { margin: 0 0 var(--j2); font-size: clamp(2rem, 4vw, 3rem); }
+.aturan__hero p { max-width: 62ch; margin: 0; color: var(--redup); font-size: var(--teks-md); }
+.aturan__bagian {
+  display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 1.4fr); gap: var(--j7);
+  margin-top: var(--j4); padding: var(--j5); border: 1px solid var(--garis); border-radius: 12px;
+  background: var(--kertas); transition: background-color 220ms ease, border-color 220ms ease;
+}
+.aturan__bagian:hover { border-color: var(--garis-tegas); background: var(--kertas); }
+.aturan__bagian h2 { margin: 0; font-size: var(--teks-lg); transition: color 220ms ease; }
+.aturan__bagian:hover h2 { color: var(--aksen-tua); }
+.aturan__bagian > p { margin: 0; }
+.aturan__bagian > div > p:first-child { margin: 0 0 var(--j3); }
+.aturan__daftar { margin: 0; padding-left: 1.25rem; }
+.aturan__daftar li { padding-left: var(--j1); }
+.aturan__daftar li + li { margin-top: var(--j3); }
+.aturan__daftar li::marker { color: var(--aksen); }
+.aturan__daftar--alasan { columns: 2; column-gap: var(--j6); }
+.aturan__daftar--alasan li { break-inside: avoid; margin-bottom: var(--j3); }
+.aturan__penutup { margin: var(--j4) 0 0; color: var(--redup); font-size: var(--teks-sm); }
+
 /* ---------- Responsif: satu titik putus ---------- */
 /* Pesanan dan laporan */
 .harga { font-family: var(--font-judul); font-weight: 600; font-size: var(--teks-lg); margin: var(--j1) 0 var(--j3); }
@@ -1549,6 +1572,11 @@ body.halaman-auth .kaki a { color: #FFF; }
   .bantuan__baris { grid-template-columns: minmax(0, 1fr); gap: var(--j3); padding: var(--j4) var(--j3); }
   .bantuan__baris > summary { grid-column: 1; grid-template-columns: 2.5rem minmax(0, 1fr) 1.25rem; gap: var(--j3); }
   .bantuan__baris > p { grid-column: 2; grid-row: 2; }
+}
+
+@media (max-width: 760px) {
+  .aturan__bagian { grid-template-columns: minmax(0, 1fr); gap: var(--j3); padding: var(--j4); }
+  .aturan__daftar--alasan { columns: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
