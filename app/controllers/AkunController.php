@@ -17,7 +17,8 @@ final class AkunController
         View::tampil('akun/masuk', [
             'judul'   => 'Masuk',
             'kembali' => self::tujuanAman(kueri('kembali')),
-            'kelasBody' => 'halaman-auth',
+            'kelasBody' => 'halaman-auth pl-auth',
+            'gaya'      => ['priloved'],
         ]);
     }
 

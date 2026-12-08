@@ -59,8 +59,15 @@ $alamat = static fn (string $k): string => url('/jual/produk' . ($k === 'semua' 
         <p>Unggah barang pertamamu. Siapkan foto asli dan meteran: kamu akan diminta mengisi ukuran aktual barang dalam cm.</p>
         <p><a class="tombol" href="<?= e(url('/jual/produk/baru')) ?>">Tambah produk</a></p>
       <?php else: ?>
-        <h2>Belum ada produk di kelompok ini</h2>
-        <p><a href="<?= e($alamat('semua')) ?>">Lihat semua produk</a></p>
+        <?php $pesanKosong = [
+            'tersedia'      => ['Belum ada produk yang tampil di katalog', 'Produk yang tersedia dan tidak disembunyikan akan muncul di sini.'],
+            'pesanan'       => ['Belum ada produk yang sedang dipesan', 'Saat pembeli memesan, produknya pindah ke sini sampai pesanan berakhir.'],
+            'terjual'       => ['Belum ada produk yang terjual', 'Produk dari pesanan yang selesai akan tercatat di sini.'],
+            'disembunyikan' => ['Belum ada produk yang disembunyikan', 'Produk yang kamu sembunyikan dari katalog akan muncul di sini dan bisa ditampilkan kembali.'],
+        ][$dipilih] ?? ['Belum ada produk di kelompok ini', '']; ?>
+        <h2><?= e($pesanKosong[0]) ?></h2>
+        <?php if ($pesanKosong[1] !== ''): ?><p><?= e($pesanKosong[1]) ?></p><?php endif; ?>
+        <p><a class="tombol tombol--garis" href="<?= e($alamat('semua')) ?>">Lihat semua produk</a></p>
       <?php endif; ?>
     </div>
   <?php else: ?>
@@ -115,7 +122,7 @@ $alamat = static fn (string $k): string => url('/jual/produk' . ($k === 'semua' 
                       </form>
                     <?php elseif ($olehSeller): ?>
                       <form data-api action="<?= e(url('/api/produk/' . $p['id'] . '/tampilkan')) ?>" method="post">
-                        <button class="tombol-bulat" type="submit" title="Tampilkan lagi di katalog"><?= View::ikon('mata', 'Tampilkan lagi ' . $p['nama']) ?></button>
+                        <button class="tombol-aksi" type="submit" title="Tampilkan lagi di katalog"><?= View::ikon('mata') ?> Tampilkan kembali<span class="sr-only"> <?= e($p['nama']) ?></span></button>
                       </form>
                     <?php endif; ?>
                     <form data-api action="<?= e(url('/api/produk/' . $p['id'] . '/hapus')) ?>" method="post"
@@ -126,7 +133,11 @@ $alamat = static fn (string $k): string => url('/jual/produk' . ($k === 'semua' 
                     </form>
                   </div>
                 <?php else: ?>
-                  <span class="redup kecil"><?= $p['siklus'] === 'terjual' ? 'Sudah terjual' : 'Sedang dalam pesanan' ?></span>
+                  <?php if ($p['siklus'] === 'terjual'): ?>
+                    <a class="tombol-aksi tombol-aksi--garis" href="<?= e(url('/jual/riwayat')) ?>"><?= View::ikon('jam') ?> Lihat riwayat</a>
+                  <?php else: ?>
+                    <a class="tombol-aksi" href="<?= e(url('/jual/pesanan')) ?>"><?= View::ikon('tas') ?> Proses pesanan</a>
+                  <?php endif; ?>
                 <?php endif; ?>
               </td>
             </tr>

@@ -100,10 +100,14 @@ main { flex: 1; padding: var(--j6) 0 var(--j8); }
    Efek riak/refraksi (filter #kaca-cair) hanya dipasang di browser Chromium lewat data-kaca="cair". */
 .navbar {
   position: sticky; top: 0; z-index: 50; padding: var(--j3) 0;
+  /* Perbaikan bug: bilah ini selebar layar dan bagian di luar pil transparan. Tanpa ini,
+     area transparan tetap "menangkap" klik sehingga tab/kartu di bawahnya tidak bisa ditekan. */
+  pointer-events: none;
   --kaca: rgb(255 255 255 / .38); --kaca-tebal: rgb(255 255 255 / .68); --kaca-tepi: rgb(255 255 255 / .75);
   --kaca-blur: blur(18px) saturate(1.9) brightness(1.04);
 }
 .navbar__pil {
+  pointer-events: auto;
   position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--j4); min-height: 64px; padding: 8px 8px 8px 22px;
   border-radius: 999px; --sorot-x: 22%; --sorot-y: 0%;
   box-shadow: 0 12px 32px rgb(51 51 51 / .12), 0 2px 8px rgb(51 51 51 / .06);
@@ -1213,6 +1217,73 @@ body.halaman-auth .kaki a { color: #FFF; }
   .kartu-kaca { background: rgb(30 43 59 / .78); }
 }
 
+/* ---------- Pesan barang (gaya butik ala Aesop: tenang, garis tipis, langkah bernomor) ---------- */
+.pesan-butik { --tinta: #252525; --kabut: #F1EEE8; display: grid; gap: var(--j6); }
+.jejak-butik { display: flex; flex-wrap: wrap; gap: var(--j2); font-size: var(--teks-xs); color: var(--redup); letter-spacing: .04em; }
+.jejak-butik a { color: var(--redup); text-decoration: none; max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jejak-butik a:hover { color: var(--tinta); text-decoration: underline; }
+.jejak-butik [aria-current] { color: var(--tinta); font-weight: 700; }
+.pesan-butik__kepala { max-width: 640px; }
+.pesan-butik__alis { margin: 0 0 var(--j2); font-size: var(--teks-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--redup); }
+.pesan-butik__kepala h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+.pesan-butik__kepala p:last-child { margin: var(--j3) 0 0; color: var(--redup); line-height: 1.7; }
+.pesan-butik__tata { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.pesan-butik__form { display: grid; gap: 0; }
+.pesan-butik__form > .pesan { margin-bottom: var(--j4); }
+.langkah-butik { display: grid; gap: var(--j4); padding: var(--j6) 0; border-top: 1px solid var(--tinta); }
+.langkah-butik:last-child { padding-bottom: 0; }
+.langkah-butik h2 { display: flex; align-items: baseline; gap: var(--j3); margin: 0; font-size: var(--teks-md); font-weight: 500; letter-spacing: 0; color: var(--tinta); }
+.langkah-butik__no { font-size: var(--teks-xs); font-weight: 600; letter-spacing: .1em; color: var(--redup); }
+.langkah-butik__opsional { margin-left: auto; font-family: var(--font-teks); font-size: var(--teks-xs); font-weight: 600; color: var(--redup); }
+.pilihan-butik { display: grid; gap: 0; border: 0; padding: 0; margin: 0; }
+.pilihan-butik__opsi {
+  position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 22px; gap: var(--j3); align-items: center;
+  padding: var(--j4) var(--j2); border-bottom: 1px solid var(--garis-tegas); cursor: pointer; transition: background-color var(--durasi);
+}
+.pilihan-butik__opsi:first-of-type { border-top: 1px solid var(--garis-tegas); }
+.pilihan-butik__opsi:hover { background: var(--kabut); }
+.pilihan-butik__opsi input { position: absolute; opacity: 0; pointer-events: none; }
+.pilihan-butik__ikon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--garis-tegas); color: var(--tinta); }
+.pilihan-butik__ikon .ikon { width: 1.15rem; height: 1.15rem; }
+.pilihan-butik__teks { display: grid; gap: 2px; }
+.pilihan-butik__teks strong { font-weight: 700; color: var(--tinta); }
+.pilihan-butik__teks small { color: var(--redup); font-size: var(--teks-sm); line-height: 1.5; }
+.pilihan-butik__tanda { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--tinta); transition: box-shadow var(--durasi), background-color var(--durasi); }
+.pilihan-butik__opsi:has(input:checked) { background: var(--kabut); }
+.pilihan-butik__opsi:has(input:checked) .pilihan-butik__tanda { background: var(--tinta); box-shadow: inset 0 0 0 4px var(--krem); }
+.pilihan-butik__opsi:has(input:checked) .pilihan-butik__ikon { background: var(--tinta); border-color: var(--tinta); color: var(--krem); }
+.pilihan-butik__opsi:has(input:focus-visible) { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.pilihan-butik:has([aria-invalid="true"]) .pilihan-butik__tanda { border-color: var(--gagal-teks); }
+.langkah-butik textarea { border: 0; border-bottom: 1px solid var(--garis-tegas); border-radius: 0; background: transparent; padding: var(--j2) 0; resize: vertical; }
+.langkah-butik textarea:focus-visible { outline: none; border-bottom: 2px solid var(--tinta); }
+.pilihan-butik__setuju { padding: var(--j4); background: var(--kabut); line-height: 1.6; font-size: var(--teks-sm); }
+.pilihan-butik__setuju input { accent-color: var(--tinta); }
+.tombol-butik { width: 100%; min-height: 56px; border-radius: 0; background: var(--tinta); border-color: var(--tinta); font-size: var(--teks-md); letter-spacing: .04em; }
+.tombol-butik:hover { background: #000; border-color: #000; }
+.tautan-butik { display: inline-flex; align-items: center; gap: 4px; justify-self: center; color: var(--redup); font-size: var(--teks-sm); text-decoration: none; }
+.tautan-butik:hover { color: var(--tinta); text-decoration: underline; }
+.tautan-butik .ikon { width: 1rem; height: 1rem; }
+.ringkas-butik { position: sticky; top: 100px; display: grid; gap: var(--j4); padding: var(--j6); background: var(--kabut); }
+.ringkas-butik h2 { margin: 0; padding-bottom: var(--j3); border-bottom: 1px solid var(--tinta); font-size: var(--teks-md); font-weight: 500; letter-spacing: 0; color: var(--tinta); }
+.ringkas-butik__barang { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--j3); align-items: start; }
+.ringkas-butik__barang p { margin: 0; }
+.ringkas-butik__foto { position: relative; display: block; width: 76px; aspect-ratio: 4 / 5; background: var(--linen); }
+.ringkas-butik__foto img { width: 100%; height: 100%; object-fit: cover; }
+.ringkas-butik__jumlah { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--tinta); color: #FFF; font-size: 11px; font-weight: 700; }
+.ringkas-butik__nama { font-weight: 700; color: var(--tinta); line-height: 1.4; }
+.ringkas-butik__meta { font-size: var(--teks-xs); color: var(--redup); }
+.ringkas-butik__harga { font-weight: 700; white-space: nowrap; }
+.ringkas-butik__rincian { display: grid; gap: var(--j2); margin: 0; padding-top: var(--j3); border-top: 1px solid var(--garis-tegas); font-size: var(--teks-sm); }
+.ringkas-butik__rincian div { display: flex; justify-content: space-between; gap: var(--j3); }
+.ringkas-butik__rincian dt { color: var(--redup); }
+.ringkas-butik__rincian dd { margin: 0; text-align: right; }
+.ringkas-butik__total { margin-top: var(--j2); padding-top: var(--j3); border-top: 1px solid var(--tinta); font-size: var(--teks-md); }
+.ringkas-butik__total dt, .ringkas-butik__total dd { color: var(--tinta); font-weight: 800; }
+.pita-butik { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--j5); list-style: none; margin: var(--j4) 0 0; padding: var(--j6); background: var(--kabut); }
+.pita-butik li { display: flex; gap: var(--j3); align-items: flex-start; font-size: var(--teks-sm); color: var(--redup); line-height: 1.55; }
+.pita-butik .ikon { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 2px; color: var(--tinta); }
+.pita-butik strong { display: block; color: var(--tinta); }
+
 /* ---------- Peta pesanan (Detail Pesanan) ---------- */
 .peta-pesanan { margin-bottom: var(--j6); padding: var(--j6); background: var(--kertas); border: 1px solid var(--garis); border-radius: 18px; scroll-margin-top: var(--j5); }
 .peta-pesanan__kepala { margin-bottom: var(--j6); }
@@ -1264,6 +1335,9 @@ body.halaman-auth .kaki a { color: #FFF; }
   .navbar__pil { gap: var(--j2); padding-left: 16px; }
 }
 @media (max-width: 860px) {
+  .pesan-butik__tata { grid-template-columns: 1fr; }
+  .ringkas-butik { position: static; order: -1; padding: var(--j5); }
+  .pita-butik { grid-template-columns: 1fr; padding: var(--j5); }
   .auth__panel { width: min(460px, 100%); grid-template-columns: 1fr; }
   .auth__sambut { display: none; }
   .auth__form { padding: clamp(28px, 6vw, 44px); }

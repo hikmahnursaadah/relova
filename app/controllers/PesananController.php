@@ -31,11 +31,12 @@ final class PesananController
         if ($p['siklus'] !== 'tersedia' || $p['visibilitas'] !== 'publik') {
             throw new GagalException('Produk ini sedang dipesan orang lain atau sudah terjual.', 409);
         }
-        View::tampil('pesanan/form', [
-            'judul'     => 'Pesan barang',
+        View::tampil('pesanan/checkout', [
+            'judul'     => 'Checkout',
             'menuAktif' => 'jelajahi',
             'p'         => $p,
             'akun'      => $akun,
+            'gaya'      => ['priloved'],
         ]);
     }
 

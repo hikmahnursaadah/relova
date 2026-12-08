@@ -112,6 +112,7 @@ final class ProdukController
             'jumlah'    => $jumlah,
             'dipilih'   => $dipilih,
             'skrip'     => ['tabel'],
+            'gaya'      => ['produk-saya'],
         ]);
     }
 

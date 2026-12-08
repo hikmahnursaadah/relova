@@ -1,0 +1,62 @@
+/* =====================================================================
+   Produk Saya (Mode Jual) — gaya tambahan, hanya dimuat di halaman ini
+   (ProdukController::produkSaya → 'gaya' => ['produk-saya']).
+   Tidak mengubah gaya global; semua aturan dibatasi .panel-jual.
+   ===================================================================== */
+
+/* Jarak atas supaya judul tidak terasa tertutup navbar melayang. */
+.panel-jual { padding-top: var(--j4); scroll-margin-top: 110px; }
+
+/* ---------- Kartu angka: gradien halus, terangkat saat hover ---------- */
+.panel-jual .kartu-angka {
+  cursor: pointer;
+  background: linear-gradient(155deg, #FFFFFF 0%, #FFFFFF 45%, var(--aksen-muda) 140%);
+  box-shadow: 0 6px 18px rgb(51 51 51 / .05);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+.panel-jual a.kartu-angka:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgb(40 85 112 / .14); }
+.panel-jual a.kartu-angka:active { transform: translateY(-1px) scale(.99); box-shadow: 0 6px 14px rgb(40 85 112 / .12); }
+.panel-jual a.kartu-angka:focus-visible { outline: 3px solid var(--aksen); outline-offset: 3px; }
+.panel-jual .kartu-angka.is-pilih { background: linear-gradient(155deg, #FFFFFF 0%, var(--aksen-muda) 120%); }
+
+/* ---------- Tab (segmen): selalu bisa diklik, aktif jelas ---------- */
+.panel-jual .segmen a {
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.panel-jual .segmen a:hover { background: #FFFFFF; box-shadow: 0 2px 8px rgb(51 51 51 / .08); }
+.panel-jual .segmen a:active { transform: scale(.97); }
+.panel-jual .segmen a:focus-visible { outline: 2px solid var(--aksen); outline-offset: 1px; }
+.panel-jual .segmen a[aria-current="page"] { box-shadow: 0 4px 12px rgb(40 85 112 / .28); }
+.panel-jual .segmen a span {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  background: rgb(255 255 255 / .7); font-weight: 800;
+}
+.panel-jual .segmen a[aria-current="page"] span { background: rgb(255 255 255 / .22); }
+
+/* ---------- Badge status berbentuk pil lembut ---------- */
+.panel-jual .tabel-jual .status { border-radius: 999px; padding: 4px 12px; font-weight: 700; }
+
+/* ---------- Tombol aksi teks (Tampilkan kembali, Proses pesanan, Lihat riwayat) ---------- */
+.panel-jual .tombol-aksi {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--aksen); background: var(--aksen); color: var(--di-aksen);
+  font: 700 var(--teks-xs) var(--font-teks); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.panel-jual .tombol-aksi .ikon { width: 1rem; height: 1rem; }
+.panel-jual .tombol-aksi:hover { background: var(--aksen-tua); box-shadow: 0 6px 14px rgb(40 85 112 / .25); }
+.panel-jual .tombol-aksi:active { transform: scale(.97); }
+.panel-jual .tombol-aksi:focus-visible { outline: 3px solid var(--aksen); outline-offset: 2px; }
+.panel-jual .tombol-aksi--garis { background: var(--kertas); color: var(--aksen-tua); }
+.panel-jual .tombol-aksi--garis:hover { background: var(--aksen-muda); box-shadow: none; }
+.panel-jual .aksi-ikon form { display: inline-flex; }
+
+/* Tombol ikon bulat: transisi dan keadaan tekan */
+.panel-jual .tombol-bulat { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.panel-jual .tombol-bulat:active { transform: scale(.92); }
+.panel-jual .tombol-bulat:focus-visible { outline: 3px solid var(--aksen); outline-offset: 2px; }
+
+/* ---------- Keadaan kosong yang ramah ---------- */
+.panel-jual > .kosong { max-width: none; border-radius: 18px; background: #FFFFFF; text-align: center; padding: var(--j6) var(--j5); }
+.panel-jual > .kosong p { margin-left: auto; margin-right: auto; }
