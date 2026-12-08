@@ -90,6 +90,7 @@
   }
 
   masukBertahap('.katalog > .produk', { opacity: 0, y: 56, scale: 0.94, rotate: -1.5 }, 0.09);
+  masukBertahap('.bantuan__baris', { opacity: 0, y: 34, scale: 0.98 }, 0.08);
   masukBertahap('.panel, .baris-item, .kosong, .angka-kotak, .prosa > :not(h1):not(h2)', { opacity: 0, y: 28 }, 0.06);
 
   /* ---------- Hero Beranda ---------- */
@@ -137,6 +138,24 @@
         gsap.to(foto, { y: 0, duration: 0.5, ease: 'power3.out' });
         if (gambar) gsap.to(gambar, { scale: 1, duration: 0.6, ease: 'power3.out' });
         kartu.classList.remove('produk--aktif');
+      });
+    });
+
+    document.querySelectorAll('.bantuan__baris').forEach((baris) => {
+      const nomor = baris.querySelector('.bantuan__nomor');
+      baris.addEventListener('pointerenter', () => {
+        gsap.to(baris, {
+          y: -4, backgroundColor: '#FFFFFF', boxShadow: '0 12px 28px rgba(51, 51, 51, 0.09)',
+          duration: 0.32, ease: 'power2.out', overwrite: true,
+        });
+        if (nomor) gsap.to(nomor, { scale: 1.08, duration: 0.32, ease: 'power2.out', overwrite: true });
+      });
+      baris.addEventListener('pointerleave', () => {
+        gsap.to(baris, {
+          y: 0, backgroundColor: 'transparent', boxShadow: '0 0 0 rgba(51, 51, 51, 0)',
+          duration: 0.4, ease: 'power3.out', overwrite: true,
+        });
+        if (nomor) gsap.to(nomor, { scale: 1, duration: 0.4, ease: 'power3.out', overwrite: true });
       });
     });
   }
