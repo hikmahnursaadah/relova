@@ -5,6 +5,17 @@
  */
 $akun = Auth::akun();
 $menu = Navigasi::menuUtama();
+$modeBeli = $menu['jenis'] === 'beli';
+$jumlahKeranjang = 0;
+$jumlahWishlist = 0;
+$jumlahNotif = 0;
+if ($akun !== null && $akun['peran'] === 'pengguna') {
+    if ($modeBeli) {
+        $jumlahKeranjang = KeranjangModel::jumlah((int) $akun['id']);
+        $jumlahWishlist = WishlistModel::jumlah((int) $akun['id']);
+    }
+    $jumlahNotif = NotifikasiModel::jumlahBelumDibaca((int) $akun['id']);
+}
 $skrip = array_merge(['navbar'], $skrip);
 require __DIR__ . '/kepala_view.php';
 ?>
@@ -50,6 +61,22 @@ require __DIR__ . '/kepala_view.php';
 
       <div class="aksi-kanan">
         <a class="tombol-ikon" href="<?= e(url('/jelajahi#cari')) ?>"><?= View::ikon('cari', 'Cari produk') ?></a>
+        <?php if ($akun !== null && $akun['peran'] === 'pengguna'): ?>
+          <?php if ($modeBeli): ?>
+            <a class="tombol-ikon" href="<?= e(url('/keranjang')) ?>" aria-label="Keranjang<?= $jumlahKeranjang > 0 ? ', ' . (int) $jumlahKeranjang . ' barang' : '' ?>">
+              <?= View::ikon('keranjang') ?>
+              <?php if ($jumlahKeranjang > 0): ?><span class="lencana-ikon" aria-hidden="true"><?= (int) $jumlahKeranjang ?></span><?php endif; ?>
+            </a>
+            <a class="tombol-ikon" href="<?= e(url('/wishlist')) ?>" aria-label="Wishlist<?= $jumlahWishlist > 0 ? ', ' . (int) $jumlahWishlist . ' barang' : '' ?>">
+              <?= View::ikon('hati') ?>
+              <?php if ($jumlahWishlist > 0): ?><span class="lencana-ikon" aria-hidden="true"><?= (int) $jumlahWishlist ?></span><?php endif; ?>
+            </a>
+          <?php endif; ?>
+          <a class="tombol-ikon" href="<?= e(url('/notifikasi')) ?>" aria-label="Notifikasi<?= $jumlahNotif > 0 ? ', ' . (int) $jumlahNotif . ' belum dibaca' : '' ?>">
+            <?= View::ikon('lonceng') ?>
+            <?php if ($jumlahNotif > 0): ?><span class="lencana-ikon" aria-hidden="true"><?= (int) $jumlahNotif ?></span><?php endif; ?>
+          </a>
+        <?php endif; ?>
         <?php if ($akun === null): ?>
           <a class="tombol tombol--garis tombol--kecil tombol--pil khusus-lebar" href="<?= e(url('/masuk')) ?>">Masuk</a>
           <a class="tombol tombol--kecil tombol--pil khusus-lebar" href="<?= e(url('/daftar')) ?>">Daftar</a>
@@ -63,6 +90,13 @@ require __DIR__ . '/kepala_view.php';
               <div class="menu-profil__nama"><strong><?= e($akun['nama']) ?></strong><br><span class="redup kecil"><?= e($akun['email']) ?></span></div>
               <a href="<?= e(url('/profil')) ?>"><?= View::ikon('profil') ?> Profil
                 <?php if ($menu['laporanPerlu'] > 0): ?><span class="angka" title="Laporan yang perlu ditanggapi"><?= (int) $menu['laporanPerlu'] ?><span class="sr-only"> laporan perlu ditanggapi</span></span><?php endif; ?></a>
+              <?php if ($akun['peran'] === 'pengguna'): ?>
+                <?php if ($modeBeli): ?>
+                  <a href="<?= e(url('/keranjang')) ?>"><?= View::ikon('keranjang') ?> Keranjang<?php if ($jumlahKeranjang > 0): ?><span class="angka"><?= (int) $jumlahKeranjang ?></span><?php endif; ?></a>
+                  <a href="<?= e(url('/wishlist')) ?>"><?= View::ikon('hati') ?> Wishlist<?php if ($jumlahWishlist > 0): ?><span class="angka"><?= (int) $jumlahWishlist ?></span><?php endif; ?></a>
+                <?php endif; ?>
+                <a href="<?= e(url('/notifikasi')) ?>"><?= View::ikon('lonceng') ?> Notifikasi<?php if ($jumlahNotif > 0): ?><span class="angka"><?= (int) $jumlahNotif ?></span><?php endif; ?></a>
+              <?php endif; ?>
               <a href="<?= e(url('/bantuan')) ?>"><?= View::ikon('info') ?> Bantuan</a>
               <a href="<?= e(url('/tentang')) ?>"><?= View::ikon('label') ?> Tentang Relova</a>
               <a href="<?= e(url('/aturan')) ?>"><?= View::ikon('bendera') ?> Aturan Platform</a>

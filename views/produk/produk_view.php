@@ -57,7 +57,10 @@ $tampilPublik = $p['siklus'] === 'tersedia' && $p['visibilitas'] === 'publik';
         <dt>Ukuran label</dt><dd><?= e($labelUkuran) ?></dd>
       <?php endif; ?>
       <dt>Kondisi</dt><dd><?= e(label('kondisi', $p['kondisi'])) ?> <span class="redup kecil">— <?= e(label('kondisi_arti', $p['kondisi'])) ?></span></dd>
-      <dt>Penjual</dt><dd><?= e($p['seller_nama']) ?></dd>
+      <dt>Penjual</dt><dd><a href="<?= e(url('/toko/' . $p['seller_id'])) ?>"><?= e($p['seller_nama']) ?></a>
+        <?php if ($ringkasToko['jumlah_ulasan'] > 0): ?>
+          <span class="redup kecil">· <?= View::ikon('bintang') ?> <?= e((string) $ringkasToko['rating']) ?>/5 (<?= (int) $ringkasToko['jumlah_ulasan'] ?> ulasan)</span>
+        <?php endif; ?></dd>
       <dt>Diunggah</dt><dd><?= e(tanggal($p['dibuat_at'], false)) ?></dd>
     </dl>
 
@@ -85,14 +88,26 @@ $tampilPublik = $p['siklus'] === 'tersedia' && $p['visibilitas'] === 'publik';
           <p>Masuk dulu untuk memesan barang ini.</p>
           <a class="tombol" href="<?= e(url('/masuk?kembali=' . rawurlencode('/produk/' . $p['id']))) ?>">Masuk untuk memesan</a>
         <?php else: ?>
-          <a class="tombol" href="<?= e(url('/pesan/' . $p['id'])) ?>">Pesan barang ini</a>
+          <div class="deret-tombol">
+            <a class="tombol" href="<?= e(url('/pesan/' . $p['id'])) ?>">Pesan barang ini</a>
+            <?php if (Auth::mode() === Auth::MODE_BELI): ?>
+              <form data-api action="<?= e(url('/api/keranjang')) ?>" method="post">
+                <input type="hidden" name="produk_id" value="<?= (int) $p['id'] ?>">
+                <button class="tombol tombol--garis" type="submit"><?= View::ikon('keranjang') ?> Tambah ke keranjang</button>
+              </form>
+              <form data-api action="<?= e(url('/api/wishlist/' . $p['id'] . '/toggle')) ?>" method="post">
+                <button class="tombol tombol--garis" type="submit"><?= View::ikon('hati') ?> <?= $diWishlist ? 'Hapus dari wishlist' : 'Simpan ke wishlist' ?></button>
+              </form>
+            <?php endif; ?>
+          </div>
         <?php endif; ?>
         <p class="bantuan jarak-atas">Relova tidak memproses pembayaran. Setelah penjual menerima pesanan, nomor telepon kalian saling terbuka untuk menyepakati pembayaran dan penyerahan.</p>
       </div>
     <?php elseif ($milikSendiri): ?>
       <div class="panel">
         <button class="tombol" type="button" disabled aria-describedby="ket-milik">Pesan barang ini</button>
-        <p class="bantuan jarak-atas" id="ket-milik">Ini produk Anda, jadi tidak bisa dipesan. Kelola dari <a href="<?= e(url('/jual/produk')) ?>">Produk Saya</a>.</p>
+        <p class="bantuan jarak-atas" id="ket-milik">Anda masuk sebagai <strong><?= e($akun['email']) ?></strong>.
+          Ini produk milik akun Anda sendiri, jadi tidak bisa dipesan. Kelola dari <a href="<?= e(url('/jual/produk')) ?>">Produk Saya</a>.</p>
         <?php if ($p['siklus'] === 'tersedia'): ?>
           <p class="jarak-atas"><a class="tombol tombol--garis tombol--kecil" href="<?= e(url('/jual/produk/' . $p['id'] . '/edit')) ?>">Ubah produk</a></p>
         <?php endif; ?>

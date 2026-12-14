@@ -108,6 +108,23 @@ final class Auth
         return $akun;
     }
 
+    /**
+     * Wajib akun Pengguna dalam Mode Beli.
+     * Keranjang dan wishlist hanya untuk pembeli; Mode Jual ditolak (403),
+     * jadi mengetik alamat /keranjang atau /wishlist tidak membuka akses.
+     */
+    public static function wajibModeBeli(): array
+    {
+        $akun = self::wajibPengguna();
+        if (self::mode() !== self::MODE_BELI) {
+            throw new GagalException(
+                'Keranjang dan wishlist hanya tersedia di Mode Beli. Pindah ke Mode Beli lewat halaman Profil untuk memakainya.',
+                403
+            );
+        }
+        return $akun;
+    }
+
     public static function wajibAdmin(): array
     {
         $akun = self::wajibLogin();

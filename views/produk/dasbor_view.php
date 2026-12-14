@@ -26,6 +26,15 @@ $totalAktif = array_sum($pesanan);
   </div>
 <?php endif; ?>
 
+<h2>Penjualan</h2>
+<div class="ringkasan-angka">
+  <a class="angka-kotak" href="<?= e(url('/jual/riwayat')) ?>"><strong><?= e(rupiah((int) $ringkas['pendapatan'])) ?></strong><span>Pendapatan dari pesanan Selesai</span></a>
+  <a class="angka-kotak" href="<?= e(url('/jual/riwayat')) ?>"><strong><?= (int) $ringkas['pesanan_selesai'] ?></strong><span>Pesanan Selesai</span></a>
+  <a class="angka-kotak" href="<?= e(url('/jual/produk')) ?>"><strong><?= $siklus['tersedia'] ?></strong><span>Stok Tersedia</span></a>
+  <a class="angka-kotak" href="<?= e(url('/jual/produk')) ?>"><strong><?= $siklus['terjual'] ?></strong><span>Barang Terjual</span></a>
+</div>
+<p class="bantuan">Pendapatan dihitung dari harga barang pada pesanan yang sudah berstatus Selesai. Biaya kirim dan pembayaran disepakati langsung antara pembeli dan penjual.</p>
+
 <h2>Produk</h2>
 <div class="ringkasan-angka">
   <a class="angka-kotak" href="<?= e(url('/jual/produk')) ?>"><strong><?= $siklus['tersedia'] ?></strong><span>Tersedia</span></a>

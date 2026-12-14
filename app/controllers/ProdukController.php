@@ -58,13 +58,18 @@ final class ProdukController
         if ($p === null || !ProdukModel::bolehDilihat($p, $akun)) {
             throw new GagalException('Produk ini tidak ditemukan, sudah terjual, atau sedang tidak ditampilkan.', 404);
         }
+        // Kepemilikan hanya ditentukan oleh ID akun yang sedang login vs seller_id produk.
+        // Nama, email, atau mode (Beli/Jual) tidak pernah dipakai sebagai identitas.
         $milikSendiri = $akun !== null && (int) $akun['id'] === (int) $p['seller_id'];
+        $bolehInteraksi = $akun !== null && $akun['peran'] === 'pengguna' && !$milikSendiri;
         View::tampil('produk/produk', [
             'judul'        => $p['nama'],
             'menuAktif'    => 'jelajahi',
             'p'            => $p,
             'akun'         => $akun,
             'milikSendiri' => $milikSendiri,
+            'diWishlist'   => $bolehInteraksi && WishlistModel::punya((int) $akun['id'], $id),
+            'ringkasToko'  => TokoModel::ringkasan((int) $p['seller_id']),
             'bisaDipesan'  => $p['siklus'] === 'tersedia' && $p['visibilitas'] === 'publik' && !$milikSendiri
                               && ($akun === null || $akun['peran'] === 'pengguna'),
             'skrip'        => ['galeri'],

@@ -1518,3 +1518,7 @@ body.halaman-auth .kaki a { color: #FFF; }
   .hero__pita { animation: none !important; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+/* ---------- Fitur tambahan: lencana ikon navbar ---------- */
+.aksi-kanan .tombol-ikon { position: relative; }
+.lencana-ikon { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--aksen); color: var(--di-aksen); font-size: 10px; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px rgb(255 255 255 / .9); }

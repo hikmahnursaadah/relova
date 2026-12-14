@@ -80,6 +80,15 @@ return [
         'catatan_buyer_maks' => 500,
         'keterangan_alasan'  => ['min' => 10, 'maks' => 300],
 
+        // 15.3 Checkout, pengiriman, dan ulasan (fitur tambahan)
+        'nama_penerima' => ['min' => 3, 'maks' => 50],
+        'alamat'        => ['min' => 10, 'maks' => 255],
+        'kota'          => ['min' => 3, 'maks' => 80],
+        'kode_pos'      => ['min' => 3, 'maks' => 10],
+        'kurir'         => ['min' => 2, 'maks' => 50],
+        'nomor_resi'    => ['min' => 3, 'maks' => 60],
+        'komentar_ulasan' => ['min' => 1, 'maks' => 1000],
+
         // 15.4 Laporan
         'deskripsi_laporan'  => ['min' => 20, 'maks' => 2000],
         'tanggapan_laporan'  => ['min' => 1, 'maks' => 1000],

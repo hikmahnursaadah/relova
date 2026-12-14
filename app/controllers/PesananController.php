@@ -184,12 +184,15 @@ final class PesananController
         $sebagaiSeller = $p['peran_saya'] === 'seller';
         Auth::aturMode($sebagaiSeller ? Auth::MODE_JUAL : Auth::MODE_BELI);
         $aktif = in_array($p['status'], daftar('status_pesanan_aktif'), true);
+        $tambahan = PesananTambahanModel::untuk($id);
         View::tampil('pesanan/detail', [
             'judul'     => 'Pesanan #' . $p['id'],
             'menuAktif' => $sebagaiSeller ? ($aktif ? 'pesanan-masuk' : 'riwayat-penjualan') : ($aktif ? 'pesanan' : 'riwayat-pesanan'),
             'p'         => $p,
             'akun'      => $akun,
             'laporan'   => LaporanModel::untukPesanan($id, $akun),
+            'tambahan'  => $tambahan,
+            'bisaUlas'  => $p['peran_saya'] === 'buyer' && $p['status'] === 'selesai' && $tambahan['ulasan'] === null,
         ]);
     }
 

@@ -92,6 +92,30 @@ return [
         'serah_terima_langsung' => 'Serah Terima Langsung',
     ],
 
+    // Fitur tambahan: pembayaran SIMULASI (tidak memproses uang sungguhan).
+    'metode_pembayaran' => [
+        'transfer_bank' => 'Transfer Bank (Simulasi)',
+        'e_wallet'      => 'E-Wallet (Simulasi)',
+        'cod'           => 'Bayar di Tempat (COD)',
+    ],
+    'status_pembayaran' => [
+        'menunggu' => 'Menunggu Pembayaran',
+        'dibayar'  => 'Sudah Dibayar (Simulasi)',
+        'batal'    => 'Dibatalkan',
+    ],
+    'status_pengiriman' => [
+        'menunggu' => 'Menunggu',
+        'dikirim'  => 'Dikirim',
+        'diterima' => 'Diterima',
+    ],
+    'jenis_notifikasi' => [
+        'pesanan_baru'    => 'Pesanan Baru',
+        'status_pesanan'  => 'Status Pesanan',
+        'pembayaran'      => 'Pembayaran',
+        'pengiriman'      => 'Pengiriman',
+        'ulasan'          => 'Ulasan',
+    ],
+
     // SKS 15.3
     'alasan_pembatalan' => [
         'tidak_sepakat_pembayaran' => 'Tidak sepakat metode pembayaran',

@@ -300,6 +300,88 @@ $lawan = $peran === 'buyer'
       <?php endif; ?>
     </section>
 
+    <?php /* ---------- Pembayaran simulasi & pengiriman (fitur tambahan) ---------- */ ?>
+    <?php if ($tambahan['checkout'] !== null):
+        $c = $tambahan['checkout'];
+        $bayar = $tambahan['pembayaran'];
+        $kirim = $tambahan['pengiriman'];
+    ?>
+      <section class="panel" aria-labelledby="judul-pengiriman">
+        <h2 id="judul-pengiriman">Pengiriman &amp; Pembayaran</h2>
+        <p class="bantuan">Data penerima dan pembayaran untuk checkout <?= e($c['kode']) ?>.</p>
+        <dl class="fakta">
+          <dt>Penerima</dt><dd><?= e($c['nama_penerima']) ?><br><?= e($c['telepon_penerima']) ?></dd>
+          <dt>Alamat</dt><dd><?= e($c['alamat']) ?><br><?= e($c['kota'] . ' ' . $c['kode_pos']) ?></dd>
+          <dt>Metode bayar</dt><dd><?= e(label('metode_pembayaran', $c['metode_pembayaran'])) ?></dd>
+          <?php if ($c['catatan']): ?><dt>Catatan</dt><dd><?= e($c['catatan']) ?></dd><?php endif; ?>
+        </dl>
+
+        <?php if ($bayar !== null): ?>
+          <p class="tanpa-jarak"><strong>Status pembayaran:</strong> <?= View::status('status_pembayaran', $bayar['status']) ?></p>
+          <p class="bantuan"><?= View::ikon('info') ?> Pembayaran ini <strong>SIMULASI</strong>. Relova tidak memproses uang sungguhan; pembayaran tetap disepakati langsung dengan penjual.</p>
+          <?php if ($bayar['metode'] === 'cod'): ?>
+            <p class="bantuan">COD: bayar langsung saat barang diterima.</p>
+          <?php elseif ($bayar['status'] === 'menunggu' && $peran === 'buyer' && $aktif): ?>
+            <form data-api action="<?= e($api('bayar-simulasi')) ?>" method="post"
+                  data-konfirmasi data-konfirmasi-judul="Tandai pembayaran simulasi?"
+                  data-konfirmasi-teks="Tanda ini hanya catatan di aplikasi. Tidak ada uang yang dipindahkan dan status pesanan tidak berubah."
+                  data-konfirmasi-tombol="Ya, tandai sudah dibayar">
+              <button class="tombol tombol--garis tombol--kecil" type="submit">Tandai sudah dibayar (simulasi)</button>
+            </form>
+          <?php endif; ?>
+        <?php endif; ?>
+
+        <?php if ($c['metode_penyerahan'] === 'pengiriman'): ?>
+          <?php if ($kirim !== null && ($kirim['kurir'] !== null || $kirim['nomor_resi'] !== null)): ?>
+            <dl class="fakta">
+              <?php if ($kirim['kurir']): ?><dt>Kurir</dt><dd><?= e($kirim['kurir']) ?></dd><?php endif; ?>
+              <?php if ($kirim['nomor_resi']): ?><dt>Nomor resi</dt><dd><?= e($kirim['nomor_resi']) ?></dd><?php endif; ?>
+              <dt>Status kirim</dt><dd><?= e(label('status_pengiriman', $kirim['status'])) ?></dd>
+            </dl>
+          <?php endif; ?>
+          <?php if ($peran === 'seller' && in_array($status, ['diterima', 'diproses', 'dikirim'], true)): ?>
+            <details class="lipat">
+              <summary>Isi data pengiriman</summary>
+              <form class="form" data-api action="<?= e($api('pengiriman')) ?>" method="post" novalidate>
+                <div class="pesan" data-pesan-form hidden></div>
+                <div class="kolom">
+                  <label for="kurir">Kurir</label>
+                  <input id="kurir" name="kurir" type="text" required maxlength="<?= (int) config('batas.kurir.maks') ?>" value="<?= e($kirim['kurir'] ?? '') ?>" data-pesan-wajib="Isi nama kurir.">
+                  <p class="galat-kolom" data-galat-untuk="kurir"></p>
+                </div>
+                <div class="kolom">
+                  <label for="nomor_resi">Nomor resi <span class="redup">(opsional)</span></label>
+                  <input id="nomor_resi" name="nomor_resi" type="text" maxlength="<?= (int) config('batas.nomor_resi.maks') ?>" value="<?= e($kirim['nomor_resi'] ?? '') ?>">
+                  <p class="galat-kolom" data-galat-untuk="nomor_resi"></p>
+                </div>
+                <div><button class="tombol tombol--garis" type="submit">Simpan data pengiriman</button></div>
+              </form>
+            </details>
+          <?php endif; ?>
+        <?php endif; ?>
+      </section>
+    <?php endif; ?>
+
+    <?php /* ---------- Ulasan (fitur tambahan) ---------- */ ?>
+    <?php if ($tambahan['ulasan'] !== null): $u = $tambahan['ulasan']; ?>
+      <section class="panel" aria-labelledby="judul-ulasan">
+        <h2 id="judul-ulasan">Ulasan pembeli</h2>
+        <p class="tanpa-jarak"><?= View::ikon('bintang') ?> <strong><?= (int) $u['rating'] ?>/5</strong> · <?= e(tanggal($u['dibuat_at'])) ?></p>
+        <?php if ($u['komentar']): ?><p><?= e($u['komentar']) ?></p><?php endif; ?>
+      </section>
+    <?php elseif ($bisaUlas): ?>
+      <section class="panel" aria-labelledby="judul-ulasan">
+        <h2 id="judul-ulasan">Ulasan</h2>
+        <p>Pesanan ini sudah Selesai. Bagikan pengalaman Anda untuk membantu pembeli lain.</p>
+        <a class="tombol" href="<?= e(url('/pesanan/' . $p['id'] . '/ulasan')) ?>"><?= View::ikon('bintang') ?> Beri ulasan</a>
+      </section>
+    <?php elseif ($peran === 'seller' && $status === 'selesai'): ?>
+      <section class="panel" aria-labelledby="judul-ulasan">
+        <h2 id="judul-ulasan">Ulasan</h2>
+        <p class="redup kecil">Pembeli belum memberi ulasan untuk pesanan ini.</p>
+      </section>
+    <?php endif; ?>
+
     <?php /* ---------- Linimasa ---------- */ ?>
     <section class="panel" aria-labelledby="judul-linimasa">
       <h2 id="judul-linimasa">Riwayat status</h2>

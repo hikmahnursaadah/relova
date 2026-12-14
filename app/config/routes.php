@@ -102,4 +102,27 @@ return [
     ['POST', '/api/admin/produk/{id}/hapus',          [AdminController::class, 'apiHapusProduk']],
     ['POST', '/api/admin/struktur/aktif',             [AdminController::class, 'apiStrukturAktif']],
     ['POST', '/api/admin/struktur/urutan',            [AdminController::class, 'apiStrukturUrutan']],
+
+    // ---------- Fitur tambahan: keranjang, checkout, wishlist, toko, ulasan, notifikasi ----------
+    ['GET',  '/keranjang',                            [KeranjangController::class, 'halaman']],
+    ['POST', '/api/keranjang',                        [KeranjangController::class, 'apiTambah']],
+    ['POST', '/api/keranjang/{id}/hapus',             [KeranjangController::class, 'apiHapus']],
+
+    ['GET',  '/checkout',                             [CheckoutController::class, 'form']],
+    ['GET',  '/checkout/{id}',                        [CheckoutController::class, 'hasil']],
+    ['POST', '/api/checkout',                         [CheckoutController::class, 'apiBuat']],
+    ['POST', '/api/pesanan/{id}/bayar-simulasi',      [CheckoutController::class, 'apiBayarSimulasi']],
+    ['POST', '/api/pesanan/{id}/pengiriman',          [CheckoutController::class, 'apiPengiriman']],
+
+    ['GET',  '/wishlist',                             [WishlistController::class, 'halaman']],
+    ['POST', '/api/wishlist/{id}/toggle',             [WishlistController::class, 'apiToggle']],
+
+    ['GET',  '/pesanan/{id}/ulasan',                  [UlasanController::class, 'form']],
+    ['POST', '/api/pesanan/{id}/ulasan',              [UlasanController::class, 'apiBuat']],
+
+    ['GET',  '/toko/{id}',                            [TokoController::class, 'halaman']],
+
+    ['GET',  '/notifikasi',                           [NotifikasiController::class, 'halaman']],
+    ['POST', '/api/notifikasi/{id}/baca',             [NotifikasiController::class, 'apiBaca']],
+    ['POST', '/api/notifikasi/baca-semua',            [NotifikasiController::class, 'apiBacaSemua']],
 ];

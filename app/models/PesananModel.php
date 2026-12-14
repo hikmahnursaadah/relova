@@ -91,13 +91,14 @@ final class PesananModel
      * Dua Buyer yang memesan bersamaan akan antre di SELECT ... FOR UPDATE; yang kedua
      * melihat produk sudah tidak Tersedia. UNIQUE produk_aktif menjadi pengaman terakhir.
      */
-    public static function buat(array $buyer, int $produkId, string $metode, ?string $catatan): int
-    {
+    public static function buat(
+        array $buyer, int $produkId, string $metode, ?string $catatan, ?PDO $dbLuar = null
+    ): int {
         $folderSnapshot = config('path.storage_snapshot');
         $salinan = [];
 
-        try {
-            return Database::transaksi(static function (PDO $db) use ($buyer, $produkId, $metode, $catatan, $folderSnapshot, &$salinan): int {
+        // $dbLuar dipakai CheckoutModel agar beberapa pesanan dibuat dalam satu transaksi.
+        $kerja = static function (PDO $db) use ($buyer, $produkId, $metode, $catatan, $folderSnapshot, &$salinan): int {
                 $produk = ProdukModel::kunci($db, $produkId);
                 if ($produk === null || $produk['siklus'] !== 'tersedia' || $produk['visibilitas'] !== 'publik') {
                     throw new GagalException('Produk ini baru saja dipesan orang lain atau tidak lagi tersedia. Silakan pilih produk lain.', 409);
@@ -181,7 +182,22 @@ final class PesananModel
                     $simpanFoto->execute([$id, $id . '/' . $namaBaru, $f['urutan']]);
                 }
                 return $id;
-            });
+        };
+
+        if ($dbLuar !== null) {
+            // Saat dipakai CheckoutModel, transaksi induk yang membatalkan perubahan.
+            // Salinan snapshot milik percobaan ini tetap dibersihkan bila gagal.
+            try {
+                return $kerja($dbLuar);
+            } catch (Throwable $e) {
+                foreach ($salinan as $file) {
+                    @unlink($file);
+                }
+                throw $e;
+            }
+        }
+        try {
+            return Database::transaksi($kerja);
         } catch (Throwable $e) {
             foreach ($salinan as $file) {
                 @unlink($file);
@@ -293,6 +309,26 @@ final class PesananModel
                             ditinjau_at = COALESCE(ditinjau_at, NOW()) WHERE id = ?"
                 )->execute([$def['hasil'], $nomor === 13 ? 'Buyer mengonfirmasi penerimaan barang.' : $alasan, $idLaporan]);
             }
+        }
+
+        // 6. Notifikasi dalam aplikasi untuk pihak lain (fitur tambahan).
+        $penerima = [];
+        if (!empty($pesanan['buyer_id'])) {
+            $penerima[(int) $pesanan['buyer_id']] = true;
+        }
+        if (!empty($pesanan['seller_id'])) {
+            $penerima[(int) $pesanan['seller_id']] = true;
+        }
+        foreach (array_keys($penerima) as $idPenerima) {
+            if ($idPelaku !== null && $idPenerima === $idPelaku) {
+                continue;
+            }
+            NotifikasiModel::kirimDalam(
+                $db, $idPenerima, 'status_pesanan',
+                'Status pesanan #' . $pesananId . ' diperbarui',
+                'Pesanan #' . $pesananId . ' kini berstatus "' . label('status_pesanan', $statusBaru) . '".',
+                '/pesanan/' . $pesananId
+            );
         }
 
         $pesanan['status'] = $statusBaru;

@@ -255,7 +255,22 @@ final class ProdukModel
         ) as $b) {
             $status[$b['status']] = (int) $b['n'];
         }
-        return ['siklus' => $siklus, 'pesanan' => $status];
+        // Ringkasan penjualan (fitur tambahan): pendapatan dari pesanan Selesai dan jumlahnya.
+        $pendapatan = (int) Database::nilai(
+            "SELECT COALESCE(SUM(s.harga), 0) FROM pesanan p JOIN pesanan_snapshot s ON s.pesanan_id = p.id
+              WHERE p.seller_id = ? AND p.status = 'selesai'",
+            [$sellerId]
+        );
+        $selesai = (int) Database::nilai(
+            "SELECT COUNT(*) FROM pesanan WHERE seller_id = ? AND status = 'selesai'",
+            [$sellerId]
+        );
+        return [
+            'siklus' => $siklus,
+            'pesanan' => $status,
+            'pendapatan' => $pendapatan,
+            'pesanan_selesai' => $selesai,
+        ];
     }
 
     /**
